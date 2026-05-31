@@ -1,13 +1,16 @@
 const express = require('express');
-const schemaValidator = require('./src/middlewares/schemaValidator');
-const mw = require('./src/middlewares/existe.middleware');
-const userSchema = require('./src/schemas/user.schema');
+const swaggerUi = require('swagger-ui-express');
+const swaggerJsdoc = require('swagger-jsdoc');
 const { sequelize, User } = require('./src/db/models');
+require('dotenv').config();
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT;
 
 app.use(express.json());
+
+const swaggerSpec = swaggerJsdoc(require('./swagger.config'));
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 async function responderErrorSequelize(res, error) {
   if (error.name === 'SequelizeUniqueConstraintError') {
@@ -24,64 +27,31 @@ async function responderErrorSequelize(res, error) {
   return res.status(500).json({ message: 'Error interno del servidor.' });
 }
 
+/**
+ * @swagger
+ * /:
+ *   get:
+ *     summary: Mensaje de bienvenida
+ *     description: Retorna un mensaje de bienvenida para la API.
+ *     responses:
+ *       200:
+ *         description: Mensaje de bienvenida.
+ */
 app.get('/', (req, res) => {
   res.send('UnaHur - Anti-Social net');
 });
 
-app.get('/users', async (req, res) => {
-  const users = await User.findAll();
-  res.json(users);
-});
-
-app.post('/users', schemaValidator(userSchema.createSchema), async (req, res) => {
-  try {
-    const creado = await User.create(req.body);
-    res.status(201).json(creado);
-  } catch (error) {
-    await responderErrorSequelize(res, error);
-  }
-});
-
-app.get(
-  '/users/:id',
-  mw.validaPathParameterMiddleware,
-  mw.validaExisteMiddleware(User),
-  async (req, res) => {
-    const user = await User.findByPk(req.params.id);
-    res.json(user);
-  }
-);
-
-app.put(
-  '/users/:id',
-  mw.validaPathParameterMiddleware,
-  mw.validaExisteMiddleware(User),
-  schemaValidator(userSchema.updateSchema),
-  async (req, res) => {
-    try {
-      const usuario = await User.findByPk(req.params.id);
-      await usuario.update(req.body);
-      res.json(usuario);
-    } catch (error) {
-      await responderErrorSequelize(res, error);
-    }
-  }
-);
-
-app.delete(
-  '/users/:id',
-  mw.validaPathParameterMiddleware,
-  mw.validaExisteMiddleware(User),
-  async (req, res) => {
-    try {
-      const usuario = await User.findByPk(req.params.id);
-      await usuario.destroy();
-      res.status(204).send();
-    } catch (error) {
-      await responderErrorSequelize(res, error);
-    }
-  }
-);
+/**
+ * @swagger
+ * /users:
+ *   get:
+ *     summary: Obtener todos los usuarios
+ *     description: Retorna una lista de todos los usuarios registrados.
+ *     responses:
+ *       200:
+ *         description: Lista de usuarios obtenida exitosamente.
+ */
+app.use('/users', require('./src/routes/users.route'));
 
 app.listen(PORT, async (err) => {
   if (err) {
