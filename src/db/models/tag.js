@@ -3,9 +3,16 @@ const { Model } = require("sequelize");
 
 module.exports = (sequelize, DataTypes) => {
   class Tag extends Model {
-    static associate(models) {}
+    static associate(models) {
+      Tag.belongsToMany(models.Post, {
+        through: 'post_tags',
+        foreignKey: 'tagId',
+        otherKey: 'postId',
+        as: 'posts',
+      });
+    }
   }
-
+  
   Tag.init(
     {
       content_tag: {

@@ -1,8 +1,8 @@
 const express = require('express');
-const schemaValidator = require('./middlewares/schemaValidator');
-const mw = require('./middlewares/existe.middleware');
-const userSchema = require('./schemas/user.schema');
-const { sequelize, User } = require('./db/models');
+const schemaValidator = require('./src/middlewares/schemaValidator');
+const mw = require('./src/middlewares/existe.middleware');
+const userSchema = require('./src/schemas/user.schema');
+const { sequelize, User } = require('./src/db/models');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
