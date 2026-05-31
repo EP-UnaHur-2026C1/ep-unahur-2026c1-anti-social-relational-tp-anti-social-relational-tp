@@ -1,4 +1,4 @@
-const { User, Post } = require("../models");
+const { User, Post } = require("../db/models");
 
 const getUserById = async (req, res) => {
   const user = await User.findByPk(req.params.id, {
