@@ -1,81 +1,126 @@
-# Red Anti-Social
+# 🚫 Red Anti-Social API
 
-Se solicita el modelado y desarrollo de un sistema backend para una red social llamada **“UnaHur Anti-Social Net”**, inspirada en plataformas populares que permiten a los usuarios realizar publicaciones y recibir comentarios sobre las mismas.
+> **Trabajo Práctico 1 - Estrategias de Persistencia** > Universidad Nacional de Hurlingham (UNAHUR)
 
-![Imagen](./assets/ANTI-SOCIALNET.jpeg)
+Una API RESTful desarrollada en Node.js para gestionar una red "anti-social". El sistema permite a los usuarios interactuar mediante publicaciones, comentarios, etiquetas y un sistema completo de seguimiento (followers/following).
 
-# Contexto del Proyecto
+### 👥 Integrantes:
+* Dylan Correa
+* Agustin Fernandes
+* Leonardo Murano
+* Tomas Rosales
+* Matias de la Rosa
 
-En una primera reunión con los sponsors del proyecto, se definieron los siguientes requerimientos para el desarrollo de un **MVP (Producto Mínimo Viable)**:
+---
 
-- El sistema debe permitir que un usuario registrado realice una publicación (post), incluyendo **obligatoriamente una descripción**. De forma opcional, se podrán asociar **una o más imágenes** a dicha publicación.
+## 🚀 Tecnologías Utilizadas
+* **Backend:** Node.js, Express.js
+* **ORM:** Sequelize
+* **Bases de Datos:** PostgreSQL (Supabase) / SQLite / MySQL
+* **Validaciones:** Joi
+* **Documentación:** Swagger UI
 
-- Las publicaciones pueden recibir **comentarios** por parte de otros usuarios.
+---
 
-- Las publicaciones pueden estar asociadas a **etiquetas (tags)**. Una misma etiqueta puede estar vinculada a múltiples publicaciones.
+## ⚙️ Instalación y Configuración Local
 
-- Es importante que los **comentarios más antiguos que X meses** (valor configurable mediante variables de entorno, por ejemplo, 6 meses) **no se muestren** en la visualización de los posteos.
+1. **Clonar el repositorio:**
+```bash
+   git clone https://github.com/EP-UnaHur-2026C1/anti-social-relational-tp-npm_install_milagro.git
+   cd tp-anti-social-red
 
-####
+```
 
-# Entidades y Reglas de Negocio
+2. **Instalar las dependencias:**
+```bash
+npm install
 
-Los sponsors definieron los siguientes nombres y descripciones para las entidades:
+```
 
-- **User**: Representa a los usuarios registrados en el sistema. El campo `nickName` debe ser **único** y funcionará como identificador principal del usuario.
 
-- **Post**: Publicación realizada por un usuario en una fecha determinada que contiene el texto que desea publicar. Puede tener **cero o más imágenes** asociadas. Debe contemplarse la posibilidad de **agregar o eliminar imágenes** posteriormente.
+3. **Configurar las variables de entorno:**
+Crear un archivo `.env` en la raíz del proyecto basándose en la siguiente estructura:
+```env
+PORT=3000
+DB_DIALECT=postgres
+DB_HOST=[TU_HOST_DE_BD]
+DB_USER=postgres
+DB_PASS=[TU_PASSWORD_DE_BD]
+DB_NAME=postgres
+DB_PORT=5432
 
-- **Post_Images**: Entidad que registra las imágenes asociadas a los posts. Para el MVP, solo se requiere almacenar la **URL de la imagen alojada**.
+```
 
-- **Comment**: Comentario que un usuario puede realizar sobre una publicación. Incluye la fecha en la que fue realizado y una indicación de si está **visible o no**, dependiendo de la configuración (X meses).
 
-- **Tag**: Etiqueta que puede ser asignada a un post. Una etiqueta puede estar asociada a **muchos posts**, y un post puede tener **múltiples etiquetas**.
+4. **Ejecutar el servidor en modo desarrollo:**
+```bash
+npm run dev
 
-# Requerimientos Técnicos
+```
 
-1. **Modelado de Datos**
 
-   - Diseñar el **Diagrama Entidad-Relación (DER)** considerando relaciones de tipo uno a muchos y muchos a muchos.
 
-   - Además de las claves primarias, identificar en qué entidades se requiere una **clave única** (`unique key`), y definirla explícitamente.
+---
 
-2. **Desarrollo del Backend**
+## 📚 Documentación de la API (Swagger)
 
-   - Crear los **endpoints CRUD** necesarios para cada entidad.
+La API cuenta con documentación interactiva generada con Swagger. Una vez que el servidor esté corriendo, puedes acceder a la interfaz gráfica y probar los endpoints desde tu navegador:
 
-   - Implementar las rutas necesarias para gestionar las relaciones entre entidades (por ejemplo: asociar imágenes a un post, etiquetas a una publicación, etc.).
+👉 **[http://localhost:3000/docs](https://www.google.com/search?q=http://localhost:3000/docs)**
 
-   - Desarrollar las validaciones necesarias para asegurar la integridad de los datos (schemas, validaciones de integridad referencial).
+---
 
-3. **Configuración y Portabilidad**
+## 🧪 Colección de Pruebas (Postman)
 
-   - El sistema debe poder cambiar de **base de datos** de forma transparente, utilizando configuración e instalación de dependencias adecuadas.
+Para facilitar la corrección y prueba de todos los flujos del sistema (CRUD completo, follows, etc.), se incluye una colección de pruebas estructurada.
 
-   - El sistema debe permitir configurar el **puerto de ejecución y variables de entorno** fácilmente.
+* **Archivo de la colección:** `colecciones-de-pruebas.json` (Ubicado en la carpeta `/test`).
+* **Instrucciones:** Importar el archivo JSON en Postman o Insomnia para tener acceso a todos los endpoints pre-configurados con sus respectivos payloads (body).
 
-4. **Documentación**
+---
 
-   - Generar la documentación de la API utilizando **Swagger (formato YAML)**, incluyendo todos los endpoints definidos.
+## 💾 Arquitectura de Persistencia y Base de Datos
 
-5. **Colecciones de Prueba**
+Este sistema ha sido diseñado bajo un modelo de **persistencia agnóstica**, cumpliendo con el requisito de que el motor de base de datos pueda ser sustituido de forma transparente sin modificar la lógica de negocio de la aplicación.
 
-   - Entregar las colecciones necesarias para realizar pruebas (por ejemplo, colecciones de Postman o archivos JSON de ejemplo).
+### Configuración Flexible
 
-###
+La arquitectura permite alternar entre diferentes gestores de bases de datos (SQLite, MySQL, PostgreSQL) únicamente ajustando las **variables de entorno** (`.env`). Esta separación de responsabilidades asegura que el sistema sea portátil y fácil de configurar en cualquier entorno de desarrollo o producción.
 
-# Recomendaciones y ayudas
+* **Puerto de ejecución:** Configurable mediante `PORT`.
+* **Motor de Base de Datos:** Definido mediante `DB_DIALECT`.
+* **Credenciales:** Gestión centralizada de acceso sin exponer datos sensibles en el código fuente.
 
-Les entregamos este link que apunta a un front-end ya desarrollado para que puedan investigarlo y puedan crear el back-end que se ajuste lo máximo posible el funcionamiento del front.
+### Validación: Uso de Base de Datos en la Nube (Supabase)
 
-[https://unahur.vmdigitai.com/redes-front/users](https://unahur.vmdigitai.com/redes-front/users)
+Para demostrar la capacidad de conexión a motores externos, el sistema ha sido configurado para operar con **PostgreSQL en la nube** mediante Supabase. Esto valida que la aplicación no depende de archivos locales y es capaz de integrarse con servicios de infraestructura profesionales.
 
-Por otro lado les dejamos la documentación de los endpoint para que también la puedan revisar y armar siguiendo este link
 
-[https://unahur.vmdigitai.com/swagger/](https://unahur.vmdigitai.com/swagger/)
 
-# Bonus
+#### Capturas de la configuración:
 
-1. Hace el upload de las imágenes que se asocian a un POST que lo guarden en una carpeta de imágenes dentro del servidor web.
-2. ¿Cómo modelarías que un usuario pueda "seguir" a otros usuarios, y a su vez ser seguido por muchos? Followers
-3. Como la información de los post no varía muy seguido ¿Qué estrategias podrían utilizar para que la información no sea constantemente consultada desde la base de datos?
+1. **MER de la API de ANTISOCIAL RED en Supabase:**
+
+![Configuración Supabase](assets/BD-SUPABASE-MER.png)
+
+2. **TABLAS GENERADAS de ANTISOCIAL RED en Supabase:**
+
+![Configuración Supabase](assets/BD-SUPABASE-TABLES.png)
+
+3. **Confirmación de conectividad:**
+
+![Configuración Supabase](assets/CONEXION-BD-PARAMS.png)
+
+![Configuración Supabase](assets/CONEXION-SUPABASE.png)
+
+---
+
+### ¿Cómo cambiar de base de datos?
+
+Para adaptar el sistema a cualquier otro motor (por ejemplo, MySQL), el procedimiento es el siguiente:
+
+1. Asegurarse de tener instalado el driver correspondiente (por ejemplo, `mysql2` para MySQL).
+2. Actualizar el archivo `.env` con los parámetros específicos del nuevo motor (Host, Usuario, Password, Dialect). Esto es lo que modificamos con la captura *CONEXION-BD-PARAMS* y la contraseseña que pusimos a la hora de crear el proyecto, para conectarnos con SUPABASE
+3. Al reiniciar la aplicación, Sequelize detectará automáticamente el nuevo dialecto y establecerá la conexión, garantizando la transparencia solicitada en el requerimiento.
+
+---

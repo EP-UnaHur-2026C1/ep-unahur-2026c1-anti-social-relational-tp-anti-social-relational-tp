@@ -1,0 +1,993 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "UnaHur Anti-Social Net API",
+    "description": "Documentación del backend para la red social de UNAHUR",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000/"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Publicaciones",
+      "description": "Endpoints de Publicaciones"
+    },
+    {
+      "name": "Usuarios",
+      "description": "Endpoints de Usuarios"
+    },
+    {
+      "name": "Etiquetas",
+      "description": "Endpoints de Etiquetas"
+    },
+    {
+      "name": "Comentarios",
+      "description": "Endpoints de Comentarios"
+    }
+  ],
+  "paths": {
+    "/publicaciones/": {
+      "get": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Obtener todos las publicaciones del sistema",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "Publicaciones retornados exitosamente."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Crea un nuevo usuario en el sistema",
+        "description": "",
+        "responses": {
+          "201": {
+            "description": "Publiicacion creada exitosamente."
+          },
+          "400": {
+            "description": "El body no esta completo."
+          },
+          "404": {
+            "description": "No se puede crear la publicación: el usuario no existe en la base de datos"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicacionNueva"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/publicaciones/{id}": {
+      "get": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Obtiene los detalles de una publicacion por su ID",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID de la publicacion a buscar"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Publicacion encontrada exitosamente."
+          },
+          "404": {
+            "description": "Publicacion no encontrada."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Editar los datos de una publicacion por su ID",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID de la publicacion a buscar"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Publicacion modificada con exito."
+          },
+          "400": {
+            "description": "El body no esta completo"
+          },
+          "404": {
+            "description": "Publicacion no encontrada en la base de datos."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicacionNueva"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Elimina una publicacion del sistema por su id",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID de la publicacion a eliminar"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Publicacion eliminada exitosamente."
+          },
+          "404": {
+            "description": "Publicacion no encontrada."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/publicaciones/{id}/etiquetas": {
+      "get": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Obtener etiquetas de una publicacion por su ID",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "postId",
+            "in": "path",
+            "description": "ID de la publicacion",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "tagId",
+            "in": "path",
+            "description": "ID de la etiqueta",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Etiqueta asociada exitosamente."
+          },
+          "404": {
+            "description": "Publicacion o Etiqueta no encontrada."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/publicaciones/{postId}/etiquetas/{tagId}": {
+      "post": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Agregar etiqueta por id a una publicacion por su ID",
+        "description": "",
+        "parameters": [
+          {
+            "name": "postId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID de la publicacion"
+          },
+          {
+            "name": "tagId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID de la etiqueta"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Etiqueta asociada exitosamente."
+          },
+          "404": {
+            "description": "Publicacion o Etiqueta no encontrada."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/publicaciones/{id}/imagenes": {
+      "get": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Obtener todas las imágenes de una publicación",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID de la publicación"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Imágenes retornadas exitosamente."
+          },
+          "404": {
+            "description": "Publicacion no encontrada."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Agregar una imagen a una publicación",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID de la publicación"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Imagen agregada exitosamente."
+          },
+          "400": {
+            "description": "El parametro url de la imagen es incorrecto"
+          },
+          "404": {
+            "description": "Publicacion no encontrada."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImagenNueva"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/publicaciones/{postId}/imagenes/{imageId}": {
+      "delete": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Eliminar una imagen de una publicación",
+        "description": "",
+        "parameters": [
+          {
+            "name": "postId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID de la publicación"
+          },
+          {
+            "name": "imageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID de la imagen"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Imagen eliminada exitosamente."
+          },
+          "404": {
+            "description": "Imagen no encontrada."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/publicaciones/{id}/comentarios": {
+      "get": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Obtener comentarios visibles de una publicación",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID de la publicación"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Comentarios retornados exitosamente."
+          },
+          "404": {
+            "description": "Publicación no encontrada."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Crear un nuevo comentario en una publicación específica",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID de la publicación"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Comentario creado exitosamente."
+          },
+          "400": {
+            "description": "El cuerpo de la solicitud es inválido."
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComentarioNuevo"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/publicaciones/{postId}/comentarios/{comentarioId}": {
+      "delete": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Elimina un comentario del sistema por su id",
+        "description": "",
+        "parameters": [
+          {
+            "name": "postId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID de la publlicacion con el comentario a eliminar"
+          },
+          {
+            "name": "comentarioId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID del comentario a eliminar"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Comentario eliminado exitosamente."
+          },
+          "404": {
+            "description": "Comentario no encontrado."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/usuarios/": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Obtener todos los usuarios del sistema",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "Usuarios retornados exitosamente."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Crea un nuevo usuario en el sistema",
+        "description": "",
+        "responses": {
+          "201": {
+            "description": "Usuario creado exitosamente."
+          },
+          "400": {
+            "description": "El nickname es obligatorio o está vacío."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UsuarioNuevo"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/usuarios/{id}": {
+      "get": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Obtiene los detalles de un usuario por su ID",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID cadena de texto del usuario a buscar"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usuario encontrado exitosamente."
+          },
+          "404": {
+            "description": "Usuario no encontrado."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Editar los datos de un usuario por su ID",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID cadena de texto del usuario a buscar"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usuario modificado con exito."
+          },
+          "400": {
+            "description": "El nickname es obligatorio o está vacío."
+          },
+          "404": {
+            "description": "Usuario no encontrado en la base de datos."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UsuarioNuevo"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Usuarios"
+        ],
+        "summary": "Elimina un usuario del sistema por su id",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID cadena de texto del usuario a eliminar"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Usuario eliminado exitosamente."
+          },
+          "404": {
+            "description": "Usuario no encontrado."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/etiquetas/": {
+      "get": {
+        "tags": [
+          "Etiquetas"
+        ],
+        "summary": "Obtener todas las etiquetas del sistema",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "Etiquetas retornadas exitosamente."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Etiquetas"
+        ],
+        "summary": "Crea una nueva etiquetas en el sistema",
+        "description": "",
+        "responses": {
+          "201": {
+            "description": "Etiqueta creada exitosamente."
+          },
+          "400": {
+            "description": "El campo name es obligatorio o está vacío."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EtiquetaNueva"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/etiquetas/{id}": {
+      "get": {
+        "tags": [
+          "Etiquetas"
+        ],
+        "summary": "Obtiene los detalles de una etiqueta por su ID",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID de la etiqueta a buscar"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Etiqueta encontrado exitosamente."
+          },
+          "404": {
+            "description": "Etiqueta no encontrado."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Etiquetas"
+        ],
+        "summary": "Editar los datos de una etiqueta por su ID",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID de la etiqueta a buscar"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Etiqueta modificada con exito."
+          },
+          "400": {
+            "description": "El campo name es obligatorio o está vacío."
+          },
+          "404": {
+            "description": "Etiqueta no encontrada en la base de datos."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EtiquetaNueva"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Etiquetas"
+        ],
+        "summary": "Elimina una etiqueta del sistema por su id",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID de la etiqueta a eliminar"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Etiqueta eliminado exitosamente."
+          },
+          "404": {
+            "description": "Etiqueta no encontrado."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/comentarios/": {
+      "get": {
+        "tags": [
+          "Comentarios"
+        ],
+        "summary": "Obtener todos los comentarios del sistema",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "Comentarios retornadas exitosamente."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/comentarios/{id}": {
+      "get": {
+        "tags": [
+          "Comentarios"
+        ],
+        "summary": "Obtiene los detalles de un comentario por su ID",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID del comentario a buscar"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Comentario encontrado exitosamente."
+          },
+          "404": {
+            "description": "Comentario no encontrado."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Comentarios"
+        ],
+        "summary": "Editar los datos de un comentario por su ID",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID del comentario a buscar"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Comentario modificado con exito."
+          },
+          "400": {
+            "description": "El body no cumple con los requisitos."
+          },
+          "404": {
+            "description": "Comentario encontrado en la base de datos."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComentarioNuevo"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Comentarios"
+        ],
+        "summary": "Elimina un comentario del sistema por su id",
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ID del comentario a eliminar"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Comentario eliminado exitosamente."
+          },
+          "404": {
+            "description": "Comentario no encontrado."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "UsuarioNuevo": {
+        "type": "object",
+        "properties": {
+          "nickname": {
+            "type": "string",
+            "example": "user_123"
+          }
+        },
+        "required": [
+          "nickname"
+        ]
+      },
+      "EtiquetaNueva": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Entretenimiento"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "PublicacionNueva": {
+        "type": "object",
+        "properties": {
+          "user_nickname": {
+            "type": "string",
+            "example": "user_123"
+          },
+          "text": {
+            "type": "string",
+            "example": "Este es el texto principal del post"
+          },
+          "description": {
+            "type": "string",
+            "example": "Esta es una descripción opcional"
+          }
+        },
+        "required": [
+          "user_nickname",
+          "text"
+        ]
+      },
+      "ComentarioNuevo": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "example": "Este es un comentario"
+          },
+          "is_visible": {
+            "type": "boolean",
+            "example": true
+          },
+          "user_nickname": {
+            "type": "number",
+            "example": 1
+          }
+        },
+        "required": [
+          "text",
+          "is_visible",
+          "user_nickname"
+        ]
+      },
+      "ImagenNueva": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "example": "https://ejemplo.com/tu-imagen.png"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    }
+  }
+}
