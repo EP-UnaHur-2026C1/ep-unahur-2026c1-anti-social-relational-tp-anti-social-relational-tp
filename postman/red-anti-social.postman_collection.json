@@ -1,0 +1,5254 @@
+{
+  "info": {
+    "_postman_id": "08c9e337-db41-48bb-b525-12b998b353d8",
+    "name": "red-anti-social",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54054868",
+    "_collection_link": "https://go.postman.co/collection/54054868-08c9e337-db41-48bb-b525-12b998b353d8?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Crear User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nickname\": \"juan\",\n    \"email\": \"juanperez@gmail.com\",\n    \"password\": \"prz123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["users"]
+            }
+          },
+          "response": [
+            {
+              "name": "Éxito - User creado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"nickname\": \"juan\",\n    \"email\": \"juanperez@gmail.com\",\n    \"password\": \"prz123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/users",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["users"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "124",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"7c-v9/puFpodwlouiE59OXRPnP/FO4\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 19:02:39 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Usuario creado con éxito.\",\n    \"data\": {\n        \"id\": 1,\n        \"nickname\": \"juan\",\n        \"email\": \"juanperez@gmail.com\",\n        \"password\": \"prz123\"\n    }\n}"
+            },
+            {
+              "name": "Error - Mail inválido",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"nickname\": \"juan\",\n    \"email\": \"juanperez\",\n    \"password\": \"prz123\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/users",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["users"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "43",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"2b-p4kGc5qoIdcHhHDJGwHHcF+7Oro\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 19:05:29 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"\\\"email\\\" must be a valid email\"\n}"
+            },
+            {
+              "name": "Error - Contraseña corta",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"nickname\": \"juan\",\n    \"email\": \"juanperez@gmail.com\",\n    \"password\": \"prz\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/users",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["users"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "66",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"42-BX8MgOLrZeWMKiXyxUqKGtxX3vA\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 19:07:02 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"\\\"password\\\" length must be at least 6 characters long\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Obtener Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/users",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["users"]
+            }
+          },
+          "response": [
+            {
+              "name": "Éxito - Users listado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/users",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["users"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "372",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"174-3wYtrdvQzjkzBjgo9ZZoBqroQW8\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 21:23:43 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Usuarios obtenidos con éxito.\",\n    \"data\": [\n        {\n            \"id\": 1,\n            \"nickname\": \"juan\",\n            \"email\": \"juanperez@gmail.com\",\n            \"posts\": [\n                {\n                    \"id\": 1,\n                    \"description\": \"Hola Mundo\"\n                }\n            ],\n            \"comments\": [\n                {\n                    \"id\": 1,\n                    \"content\": \"Este proyecto lo estamos haciendo con Express!\",\n                    \"postId\": 1\n                }\n            ]\n        },\n        {\n            \"id\": 2,\n            \"nickname\": \"maria\",\n            \"email\": \"maria123@gmail.com\",\n            \"posts\": [],\n            \"comments\": [\n                {\n                    \"id\": 2,\n                    \"content\": \"Muy bueno!\",\n                    \"postId\": 1\n                }\n            ]\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Obtener User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/users/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["users", ":id"],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "1",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Éxito - User encontrado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/users/1",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["users", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "226",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"e2-jDYlgja0c/RQEdn5eXhQdSjp3Yg\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 21:26:39 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Usuario obtenido con éxito.\",\n    \"data\": {\n        \"id\": 1,\n        \"email\": \"juanperez@gmail.com\",\n        \"posts\": [\n            {\n                \"id\": 1,\n                \"description\": \"Hola Mundo\"\n            }\n        ],\n        \"comments\": [\n            {\n                \"id\": 1,\n                \"content\": \"Este proyecto lo estamos haciendo con Express!\",\n                \"postId\": 1\n            }\n        ]\n    }\n}"
+            },
+            {
+              "name": "Error - User no encontrado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/users/99",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["users", "99"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "34",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"22-bTNfpgRmpItMpfwaqdBnMHJqciM\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 21:28:14 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"Usuario no encontrado.\"\n}"
+            },
+            {
+              "name": "Error - ID inválido",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/users/hola",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["users", "hola"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "34",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"22-bTNfpgRmpItMpfwaqdBnMHJqciM\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 21:28:55 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"Usuario no encontrado.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Actualizar User",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nickname\": \"pablo\",\n    \"email\": \"pablogomez@gmail.com\",\n    \"password\": \"dfg505\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/users/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["users", ":id"],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "1",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Éxito - User actualizado",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"nickname\": \"pablo\",\n    \"email\": \"pablogomez@gmail.com\",\n    \"password\": \"dfg505\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/users/1",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["users", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "131",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"83-tpTyL1Op3WcvciwDR5KnWut2Ggg\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 19:20:30 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Usuario actualizado con éxito.\",\n    \"data\": {\n        \"id\": 1,\n        \"nickname\": \"pablo\",\n        \"email\": \"pablogomez@gmail.com\",\n        \"password\": \"dfg505\"\n    }\n}"
+            },
+            {
+              "name": "Error - User no encontrado",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"nickname\": \"pablo\",\n    \"email\": \"pablogomez@gmail.com\",\n    \"password\": \"dfg505\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/users/99",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["users", "99"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "34",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"22-bTNfpgRmpItMpfwaqdBnMHJqciM\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 19:21:30 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"Usuario no encontrado.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/users/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["users", ":id"],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "1",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Error - User no encontrado",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/users/99",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["users", "99"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "34",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"22-bTNfpgRmpItMpfwaqdBnMHJqciM\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 19:25:00 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"Usuario no encontrado.\"\n}"
+            },
+            {
+              "name": "Error - ID inválido",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/users/hola",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["users", "hola"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "34",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"22-bTNfpgRmpItMpfwaqdBnMHJqciM\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 19:26:29 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"Usuario no encontrado.\"\n}"
+            },
+            {
+              "name": "Éxito - User eliminado",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/users/1",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["users", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "43",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"2b-4mE0zEj/zAqt3ClH3AMwI7MbtLo\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 19:27:34 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Usuario eliminado con éxito.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Followers",
+      "item": [
+        {
+          "name": "Seguir User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/followers/:userId/:targetId",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["followers", ":userId", ":targetId"],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "userId",
+                  "value": "1",
+                  "type": "string"
+                },
+                {
+                  "key": "targetId",
+                  "value": "2",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Éxito - User seguido",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/followers/1/2",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["followers", "1", "2"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "43",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"2b-/dhfkQUYzfPC57wdgSfB/jSY6rY\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 22:45:41 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Usuario seguido correctamente\"\n}"
+            },
+            {
+              "name": "Error - User no encontrado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/followers/1/99",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["followers", "1", "99"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "33",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"21-Ra4zKKAm/pHSYpcwYos40Np/FWo\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 22:47:22 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"Usuario no encontrado\"\n}"
+            },
+            {
+              "name": "Error - ID inválido",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/followers/1/hola",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["followers", "1", "hola"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "33",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"21-Ra4zKKAm/pHSYpcwYos40Np/FWo\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 22:47:57 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"Usuario no encontrado\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Obtener Followers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/followers/:userId",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["followers", ":userId"],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "userId",
+                  "value": "2",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Éxito - Followers listado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/followers/2",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["followers", "2"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "60",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"3c-VFk9X8dMKZBSlB7DBPCe0iz0lHQ\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 22:49:47 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": 1,\n        \"email\": \"juanperez@gmail.com\",\n        \"password\": \"prz123\"\n    }\n]"
+            },
+            {
+              "name": "Error - User no encontrado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/followers/99",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["followers", "99"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "33",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"21-Ra4zKKAm/pHSYpcwYos40Np/FWo\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 22:51:12 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"Usuario no encontrado\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Obtener Seguidos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/followers/following/:userId",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["followers", "following", ":userId"],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "userId",
+                  "value": "1",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Éxito - Seguidos listado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/followers/following/1",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["followers", "following", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "66",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"42-2TWfeiYULgwmgKM8g/Hrvimnfpo\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 22:53:06 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": 2,\n        \"email\": \"maria123@gmail.com\",\n        \"password\": \"pan.mar.roble\"\n    }\n]"
+            },
+            {
+              "name": "Error - User no encontrado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/followers/following/99",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["followers", "following", "99"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "33",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"21-Ra4zKKAm/pHSYpcwYos40Np/FWo\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 22:54:06 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"Usuario no encontrado\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Dejar de Seguir User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/followers/:userId/:targetId",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["followers", ":userId", ":targetId"],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "userId",
+                  "value": "2",
+                  "type": "string"
+                },
+                {
+                  "key": "targetId",
+                  "value": "1",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Error - User no encontrado",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/followers/2/99",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["followers", "2", "99"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "33",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"21-Ra4zKKAm/pHSYpcwYos40Np/FWo\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 22:58:30 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"Usuario no encontrado\"\n}"
+            },
+            {
+              "name": "Error - ID inválido",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/followers/2/hola",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["followers", "2", "hola"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "33",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"21-Ra4zKKAm/pHSYpcwYos40Np/FWo\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 22:59:07 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"Usuario no encontrado\"\n}"
+            },
+            {
+              "name": "Éxito - User dejado de seguir",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/followers/2/1",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["followers", "2", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "38",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"26-jxrcs2R6Lmijk7ervmoIEAr9ol4\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 22:59:48 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Usuario dejado de seguir\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Posts",
+      "item": [
+        {
+          "name": "Images",
+          "item": [
+            {
+              "name": "Agregar Imagenes",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"url\": \"https://unsplash.com/es/fotos/un-macbook-con-lineas-de-codigo-en-su-pantalla-en-un-escritorio-ocupado-m_HRfLhgABo\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/posts/:id/images",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["posts", ":id", "images"],
+                  "variable": [
+                    {
+                      "id": 0,
+                      "key": "id",
+                      "value": "1",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Éxito - Imagen agregada",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"url\": \"https://unsplash.com/es/fotos/un-macbook-con-lineas-de-codigo-en-su-pantalla-en-un-escritorio-ocupado-m_HRfLhgABo\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:3000/posts/1/images",
+                      "protocol": "http",
+                      "host": ["localhost"],
+                      "port": "3000",
+                      "path": ["posts", "1", "images"]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "JSON",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "219",
+                      "type": "text"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"db-oGQxswFN6Fzmv8I73JV7S8xlBGw\"",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 08 Jun 2026 14:33:13 GMT",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"id\": 1,\n    \"url\": \"https://unsplash.com/es/fotos/un-macbook-con-lineas-de-codigo-en-su-pantalla-en-un-escritorio-ocupado-m_HRfLhgABo\",\n    \"postId\": 1,\n    \"updatedAt\": \"2026-06-08T14:33:13.837Z\",\n    \"createdAt\": \"2026-06-08T14:33:13.837Z\"\n}"
+                },
+                {
+                  "name": "Error - URL obligatoria",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"url\": \"\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:3000/posts/1/images",
+                      "protocol": "http",
+                      "host": ["localhost"],
+                      "port": "3000",
+                      "path": ["posts", "1", "images"]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": "JSON",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "46",
+                      "type": "text"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"2e-eF1tzKBVqIPjrZuJQi9PNhlSnRY\"",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 08 Jun 2026 14:35:15 GMT",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"error\": \"\\\"url\\\" is not allowed to be empty\"\n}"
+                },
+                {
+                  "name": "Error - Post no encontrado",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"url\": \"https://unsplash.com/es/fotos/un-macbook-con-lineas-de-codigo-en-su-pantalla-en-un-escritorio-ocupado-m_HRfLhgABo\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:3000/posts/99/images",
+                      "protocol": "http",
+                      "host": ["localhost"],
+                      "port": "3000",
+                      "path": ["posts", "99", "images"]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "JSON",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "30",
+                      "type": "text"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"1e-6sFxVZVKfrIXwvIKk9k8JNXJ2Cw\"",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 08 Jun 2026 14:37:59 GMT",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"error\": \"Post no encontrado\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Obtener Imagenes",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/posts/:id/images",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["posts", ":id", "images"],
+                  "variable": [
+                    {
+                      "id": 0,
+                      "key": "id",
+                      "value": "1",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Éxito - Imagen encontrada",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/posts/1/images",
+                      "protocol": "http",
+                      "host": ["localhost"],
+                      "port": "3000",
+                      "path": ["posts", "1", "images"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "JSON",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "221",
+                      "type": "text"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"dd-m/Wt5th628ie8tc5T3lAq3pzZJU\"",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 08 Jun 2026 14:46:23 GMT",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n    {\n        \"id\": 1,\n        \"url\": \"https://unsplash.com/es/fotos/un-macbook-con-lineas-de-codigo-en-su-pantalla-en-un-escritorio-ocupado-m_HRfLhgABo\",\n        \"postId\": 1,\n        \"createdAt\": \"2026-06-08T14:33:13.837Z\",\n        \"updatedAt\": \"2026-06-08T14:33:13.837Z\"\n    }\n]"
+                },
+                {
+                  "name": "Error - Post no encontrado",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/posts/99/images",
+                      "protocol": "http",
+                      "host": ["localhost"],
+                      "port": "3000",
+                      "path": ["posts", "99", "images"]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "JSON",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "30",
+                      "type": "text"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"1e-6sFxVZVKfrIXwvIKk9k8JNXJ2Cw\"",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 08 Jun 2026 14:47:33 GMT",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"error\": \"Post no encontrado\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Eliminar Imagen",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/posts/:id/images/:imageId",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["posts", ":id", "images", ":imageId"],
+                  "variable": [
+                    {
+                      "id": 0,
+                      "key": "id",
+                      "value": "1",
+                      "type": "string"
+                    },
+                    {
+                      "key": "imageId",
+                      "value": "1",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Error - Post no encontrado",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/posts/99/images/1",
+                      "protocol": "http",
+                      "host": ["localhost"],
+                      "port": "3000",
+                      "path": ["posts", "99", "images", "1"]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "JSON",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "30",
+                      "type": "text"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"1e-6sFxVZVKfrIXwvIKk9k8JNXJ2Cw\"",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 08 Jun 2026 15:47:32 GMT",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"error\": \"Post no encontrado\"\n}"
+                },
+                {
+                  "name": "Error - Imagen no encontrada",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/posts/1/images/99",
+                      "protocol": "http",
+                      "host": ["localhost"],
+                      "port": "3000",
+                      "path": ["posts", "1", "images", "99"]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "JSON",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "32",
+                      "type": "text"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"20-ZaShRE3e+keUo7lWeWrCiY3EYEg\"",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 08 Jun 2026 15:49:01 GMT",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"error\": \"Imagen no encontrada\"\n}"
+                },
+                {
+                  "name": "Éxito - Imagen eliminada",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/posts/1/images/1",
+                      "protocol": "http",
+                      "host": ["localhost"],
+                      "port": "3000",
+                      "path": ["posts", "1", "images", "1"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "JSON",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "39",
+                      "type": "text"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"27-+yrx94F1aQ1KbpqZYmk/HxFu94I\"",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 08 Jun 2026 15:49:52 GMT",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"Imagen del post eliminada\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Tags",
+          "item": [
+            {
+              "name": "Asignar Tags",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"tagsIds\": [1, 2]\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/posts/:id/tags",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["posts", ":id", "tags"],
+                  "variable": [
+                    {
+                      "id": 0,
+                      "key": "id",
+                      "value": "1",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Éxito - Tags asignados",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"tagsIds\": [1, 2]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:3000/posts/1/tags",
+                      "protocol": "http",
+                      "host": ["localhost"],
+                      "port": "3000",
+                      "path": ["posts", "1", "tags"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "JSON",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "50",
+                      "type": "text"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"32-Ml+yMgKKkUx7bUDMoZut1QVMSXE\"",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 08 Jun 2026 16:05:35 GMT",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"Tags asignados al post correctamente\"\n}"
+                },
+                {
+                  "name": "Error - Post no encontrado",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n    \"tagsIds\": [1, 2]\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "http://localhost:3000/posts/99/tags",
+                      "protocol": "http",
+                      "host": ["localhost"],
+                      "port": "3000",
+                      "path": ["posts", "99", "tags"]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "JSON",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "30",
+                      "type": "text"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"1e-6sFxVZVKfrIXwvIKk9k8JNXJ2Cw\"",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 08 Jun 2026 16:09:01 GMT",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"error\": \"Post no encontrado\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Asociar Tag",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/posts/:id/tags/:tagId",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["posts", ":id", "tags", ":tagId"],
+                  "variable": [
+                    {
+                      "id": 0,
+                      "key": "id",
+                      "value": "1",
+                      "type": "string"
+                    },
+                    {
+                      "key": "tagId",
+                      "value": "3",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Éxito - Tag asociado",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/posts/1/tags/3",
+                      "protocol": "http",
+                      "host": ["localhost"],
+                      "port": "3000",
+                      "path": ["posts", "1", "tags", "3"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "JSON",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "48",
+                      "type": "text"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"30-FWF5cfeT2Ib6K1Hzp41pfhwdj+A\"",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 08 Jun 2026 16:18:24 GMT",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"Tag asociado al post correctamente\"\n}"
+                },
+                {
+                  "name": "Error - Post no encontrado",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/posts/99/tags/3",
+                      "protocol": "http",
+                      "host": ["localhost"],
+                      "port": "3000",
+                      "path": ["posts", "99", "tags", "3"]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "JSON",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "30",
+                      "type": "text"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"1e-6sFxVZVKfrIXwvIKk9k8JNXJ2Cw\"",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 08 Jun 2026 16:20:15 GMT",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"error\": \"Post no encontrado\"\n}"
+                },
+                {
+                  "name": "Error - Tag no encontrado",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/posts/1/tags/99",
+                      "protocol": "http",
+                      "host": ["localhost"],
+                      "port": "3000",
+                      "path": ["posts", "1", "tags", "99"]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "JSON",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "31",
+                      "type": "text"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"1f-uHEDHUfVPQpMM18UETqMXg1qpkk\"",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 08 Jun 2026 16:21:01 GMT",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"Tag no encontrado\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Desasociar Tag",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/posts/:id/tags/:tagId",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["posts", ":id", "tags", ":tagId"],
+                  "variable": [
+                    {
+                      "id": 0,
+                      "key": "id",
+                      "value": "1",
+                      "type": "string"
+                    },
+                    {
+                      "key": "tagId",
+                      "value": "1",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Error - Post no encontrado",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/posts/99/tags/1",
+                      "protocol": "http",
+                      "host": ["localhost"],
+                      "port": "3000",
+                      "path": ["posts", "99", "tags", "1"]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "JSON",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "30",
+                      "type": "text"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"1e-6sFxVZVKfrIXwvIKk9k8JNXJ2Cw\"",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 08 Jun 2026 16:27:41 GMT",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"error\": \"Post no encontrado\"\n}"
+                },
+                {
+                  "name": "Error - Tag no encontrado",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/posts/1/tags/99",
+                      "protocol": "http",
+                      "host": ["localhost"],
+                      "port": "3000",
+                      "path": ["posts", "1", "tags", "99"]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "JSON",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "31",
+                      "type": "text"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"1f-uHEDHUfVPQpMM18UETqMXg1qpkk\"",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 08 Jun 2026 16:28:45 GMT",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"Tag no encontrado\"\n}"
+                },
+                {
+                  "name": "Éxito - Tag desasociado",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "http://localhost:3000/posts/1/tags/1",
+                      "protocol": "http",
+                      "host": ["localhost"],
+                      "port": "3000",
+                      "path": ["posts", "1", "tags", "1"]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "JSON",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "43",
+                      "type": "text"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"2b-WqbGo+ExeFnbLRttmID0QnoYIX8\"",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Mon, 08 Jun 2026 16:29:38 GMT",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive",
+                      "type": "text"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5",
+                      "type": "text"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"message\": \"Tag desasociado correctamente\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Crear Post",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"description\": \"Hola Mundo\",\n    \"userId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/posts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["posts"]
+            }
+          },
+          "response": [
+            {
+              "name": "Éxito - Post creado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"description\": \"Hola Mundo\",\n    \"userId\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/posts",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["posts"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "124",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"7c-tXeiT5uDFUqqVQL9yJaNkPAcwjc\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 19:34:25 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1,\n    \"description\": \"Hola Mundo\",\n    \"userId\": 1,\n    \"updatedAt\": \"2026-06-19T19:34:25.241Z\",\n    \"createdAt\": \"2026-06-19T19:34:25.241Z\"\n}"
+            },
+            {
+              "name": "Error - ID inválido",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"description\": \"Post fallido\",\n    \"userId\": \"juan\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/posts",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["posts"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "39",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"27-9kaJbKxo8zCpVS2czK4KA3sQWRY\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 19:37:21 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"\\\"userId\\\" must be a number\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Obtener Posts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/posts",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["posts"]
+            }
+          },
+          "response": [
+            {
+              "name": "Éxito - Posts listado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/posts",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["posts"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "1357",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"54d-KurLJaN8OVvy5iC/xWN/6bQiouo\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 22:30:50 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": 1,\n        \"description\": \"Hola Mundo\",\n        \"userId\": 1,\n        \"createdAt\": \"2026-06-19T21:22:39.654Z\",\n        \"updatedAt\": \"2026-06-19T21:22:39.654Z\",\n        \"postImages\": [\n            {\n                \"id\": 1,\n                \"url\": \"https://unsplash.com/es/fotos/un-macbook-con-lineas-de-codigo-en-su-pantalla-en-un-escritorio-ocupado-m_HRfLhgABo\",\n                \"postId\": 1,\n                \"createdAt\": \"2026-06-19T22:16:49.341Z\",\n                \"updatedAt\": \"2026-06-19T22:16:49.341Z\"\n            }\n        ],\n        \"tags\": [\n            {\n                \"id\": 1,\n                \"name\": \"backend\"\n            },\n            {\n                \"id\": 2,\n                \"name\": \"programación\"\n            }\n        ],\n        \"user\": {\n            \"id\": 1,\n            \"nickname\": \"juan\",\n            \"email\": \"juanperez@gmail.com\"\n        }\n    },\n    {\n        \"id\": 2,\n        \"description\": \"Buenos días!\",\n        \"userId\": 2,\n        \"createdAt\": \"2026-06-19T22:18:21.123Z\",\n        \"updatedAt\": \"2026-06-19T22:18:21.123Z\",\n        \"postImages\": [\n            {\n                \"id\": 2,\n                \"url\": \"https://unsplash.com/es/fotos/silueta-de-montanas-bajo-cielo-naranja-0x6RTts1jRU\",\n                \"postId\": 2,\n                \"createdAt\": \"2026-06-19T22:19:40.108Z\",\n                \"updatedAt\": \"2026-06-19T22:19:40.108Z\"\n            }\n        ],\n        \"tags\": [\n            {\n                \"id\": 3,\n                \"name\": \"rutina\"\n            }\n        ],\n        \"user\": {\n            \"id\": 2,\n            \"nickname\": \"maria\",\n            \"email\": \"maria123@gmail.com\"\n        }\n    },\n    {\n        \"id\": 3,\n        \"description\": \"Buenas noches!\",\n        \"userId\": 2,\n        \"createdAt\": \"2026-06-19T22:20:00.296Z\",\n        \"updatedAt\": \"2026-06-19T22:20:00.296Z\",\n        \"postImages\": [\n            {\n                \"id\": 3,\n                \"url\": \"https://unsplash.com/es/fotos/via-lactea-sobre-paisaje-montanoso-de-noche-L95xDkSSuWw\",\n                \"postId\": 3,\n                \"createdAt\": \"2026-06-19T22:21:33.269Z\",\n                \"updatedAt\": \"2026-06-19T22:21:33.269Z\"\n            }\n        ],\n        \"tags\": [\n            {\n                \"id\": 4,\n                \"name\": \"estrellas\"\n            }\n        ],\n        \"user\": {\n            \"id\": 2,\n            \"nickname\": \"maria\",\n            \"email\": \"maria123@gmail.com\"\n        }\n    }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Obtener Post",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/posts/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["posts", ":id"],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "1",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Éxito - Post encontrado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/posts/1",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["posts", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "490",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1ea-vt7aPI8RSzWfXijQwRVlrSdW5dc\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 22:34:05 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1,\n    \"description\": \"Hola Mundo\",\n    \"userId\": 1,\n    \"createdAt\": \"2026-06-19T21:22:39.654Z\",\n    \"updatedAt\": \"2026-06-19T21:22:39.654Z\",\n    \"postImages\": [\n        {\n            \"id\": 1,\n            \"url\": \"https://unsplash.com/es/fotos/un-macbook-con-lineas-de-codigo-en-su-pantalla-en-un-escritorio-ocupado-m_HRfLhgABo\",\n            \"postId\": 1,\n            \"createdAt\": \"2026-06-19T22:16:49.341Z\",\n            \"updatedAt\": \"2026-06-19T22:16:49.341Z\"\n        }\n    ],\n    \"tags\": [\n        {\n            \"id\": 1,\n            \"name\": \"backend\"\n        },\n        {\n            \"id\": 2,\n            \"name\": \"programación\"\n        }\n    ],\n    \"user\": {\n        \"id\": 1,\n        \"nickname\": \"juan\",\n        \"email\": \"juanperez@gmail.com\"\n    }\n}"
+            },
+            {
+              "name": "Error - Post no encontrado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/posts/99",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["posts", "99"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "30",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1e-6sFxVZVKfrIXwvIKk9k8JNXJ2Cw\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 22:35:35 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"Post no encontrado\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Editar Post",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"description\": \"Contenido del post original modificado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/posts/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["posts", ":id"],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "1",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Éxito - Post actualizado",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"description\": \"Contenido del post original modificado\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/posts/1",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["posts", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "152",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"98-KBCmoJt430eIpcsQUrrY1s9m5R8\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 19:44:24 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1,\n    \"description\": \"Contenido del post original modificado\",\n    \"userId\": 1,\n    \"createdAt\": \"2026-06-19T19:34:25.241Z\",\n    \"updatedAt\": \"2026-06-19T19:44:24.168Z\"\n}"
+            },
+            {
+              "name": "Error - Post no encontrado",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"description\": \"Contenido del post original modificado\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/posts/99",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["posts", "99"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "30",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1e-6sFxVZVKfrIXwvIKk9k8JNXJ2Cw\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 19:45:26 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"Post no encontrado\"\n}"
+            },
+            {
+              "name": "Error - Descripción obligatoria",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"description\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/posts/1",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["posts", "1"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "54",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"36-zj7n8Cz3014VTHRkzTyhrod1jDw\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 19:48:53 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"\\\"description\\\" is not allowed to be empty\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar Post",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/posts/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["posts", ":id"],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "1",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Error - Post no encontrado",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/posts/99",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["posts", "99"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "30",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1e-6sFxVZVKfrIXwvIKk9k8JNXJ2Cw\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 19:52:01 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"Post no encontrado\"\n}"
+            },
+            {
+              "name": "Error - ID inválido",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/posts/hola",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["posts", "hola"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "30",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1e-6sFxVZVKfrIXwvIKk9k8JNXJ2Cw\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 19:53:15 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"Post no encontrado\"\n}"
+            },
+            {
+              "name": "Éxito - Post eliminado",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/posts/1",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["posts", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "28",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1c-s7K1C8LCfLsfFcWjiIBVhVghNso\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 19:53:53 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Post eliminado\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Comments",
+      "item": [
+        {
+          "name": "Crear Comment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"content\": \"Este proyecto lo estamos haciendo con Express!\",\n    \"userId\": 1,\n    \"postId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/comments",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["comments"]
+            }
+          },
+          "response": [
+            {
+              "name": "Éxito - Comentario creado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"content\": \"Este proyecto lo estamos haciendo con Express!\",\n    \"userId\": 1,\n    \"postId\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/comments",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["comments"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "146",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"92-j4QPCZuTYnjCMkC95Yxf3M1cpk0\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 08 Jun 2026 17:46:08 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1,\n    \"content\": \"Este proyecto lo estamos haciendo con Express!\",\n    \"userId\": 1,\n    \"postId\": 1,\n    \"visible\": true,\n    \"createdAt\": \"2026-06-08T17:46:08.521Z\",\n    \"updatedAt\": \"2026-06-08T17:46:08.521Z\"\n}"
+            },
+            {
+              "name": "Error - Contenido obligatorio",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"content\": \"\",\n    \"userId\": 1,\n    \"postId\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/comments",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["comments"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "46",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"2e-lmgalfRbWBByyfkBSxMaZMGAwqI\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 08 Jun 2026 17:47:57 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"El contenido no puede estar vacío\"\n}"
+            },
+            {
+              "name": "Éxito - Comentario antiguo creado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"content\": \"Comentario de hace cuatro meses\",\n    \"userId\": 1,\n    \"postId\": 1,\n    \"createdAt\": \"2026-02-07T10:00:00.000Z\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/comments",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["comments"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "167",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"a7-T+eZumbPI+Q66QMqQAeiADwKGgs\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 09 Jun 2026 01:04:42 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 2,\n    \"content\": \"Comentario de hace cuatro meses\",\n    \"userId\": 1,\n    \"postId\": 1,\n    \"visible\": true,\n    \"createdAt\": \"2026-02-07T10:00:00.000Z\",\n    \"updatedAt\": \"2026-06-09T01:04:42.077Z\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Obtener Comments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/comments",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["comments"]
+            }
+          },
+          "response": [
+            {
+              "name": "Éxito - Comentarios actuales listado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/comments",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["comments"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "162",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"a2-5ILX8imSGMOVaPFN461UIl81hXg\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 20:14:19 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": 1,\n        \"content\": \"Muy bueno!\",\n        \"userId\": 1,\n        \"postId\": 1,\n        \"user\": {\n            \"id\": 1,\n            \"nickname\": \"juan\",\n            \"email\": \"juanperez@gmail.com\"\n        },\n        \"post\": {\n            \"id\": 1,\n            \"description\": \"Hola Mundo\"\n        }\n    }\n]"
+            },
+            {
+              "name": "Éxito - Sin comentarios actuales",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/comments",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["comments"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "2",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"2-l9Fw4VUO7kr8CvBlt4zaMCqXZ0w\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 20:22:44 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[]"
+            }
+          ]
+        },
+        {
+          "name": "Actualizar Comment",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Me sirvió un montón\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/comments/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["comments", ":id"],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "1",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Éxito - Comment actualizado",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"content\": \"Me sirvió un montón\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/comments/1",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["comments", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "157",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"9d-VHNIUsvSqkgexvTAKjB2t7OHXtI\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 20:28:21 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1,\n    \"content\": \"Me sirvió un montón\",\n    \"visible\": true,\n    \"userId\": 1,\n    \"postId\": 1,\n    \"createdAt\": \"2026-06-19T20:27:49.442Z\",\n    \"updatedAt\": \"2026-06-19T20:28:21.639Z\"\n}"
+            },
+            {
+              "name": "Error - Comment no encontrado",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"content\": \"Me sirvió un montón\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/comments/99",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["comments", "99"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "38",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"26-KTOWNWAxXh4pyF27YwtmQSLD4N8\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 20:30:38 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Comentario no encontrado\"\n}"
+            },
+            {
+              "name": "Error - Contenido obligatorio",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"content\": \"\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/comments/1",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["comments", "1"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "46",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"2e-lmgalfRbWBByyfkBSxMaZMGAwqI\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 20:32:24 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"El contenido no puede estar vacío\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar Comment",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/comments/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["comments", ":id"],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "1",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Error - Comment no encontrado",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/comments/99",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["comments", "99"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "38",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"26-KTOWNWAxXh4pyF27YwtmQSLD4N8\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Mon, 08 Jun 2026 18:06:33 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Comentario no encontrado\"\n}"
+            },
+            {
+              "name": "Error - ID inválido",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/comments/hola",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["comments", "hola"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "38",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"26-KTOWNWAxXh4pyF27YwtmQSLD4N8\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 20:35:05 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Comentario no encontrado\"\n}"
+            },
+            {
+              "name": "Éxito - Comment eliminado",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/comments/1",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["comments", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "48",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"30-3lutZ5ow7uHCRVIlnvwt/Y+KXeg\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Fri, 19 Jun 2026 20:36:07 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Comentario eliminado correctamente\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Tags",
+      "item": [
+        {
+          "name": "Crear Tag",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"vacaiones\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/tags",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["tags"]
+            }
+          },
+          "response": [
+            {
+              "name": "Éxito - Tag creado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"vacaciones\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/tags",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["tags"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "106",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"6a-niHjWP9j2Yik1EjHOoHarSzGG1I\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 02 Jun 2026 03:13:46 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1,\n    \"name\": \"vacaciones\",\n    \"updatedAt\": \"2026-06-02T03:13:46.150Z\",\n    \"createdAt\": \"2026-06-02T03:13:46.150Z\"\n}"
+            },
+            {
+              "name": "Error - Nombre obligatorio",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/tags",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["tags"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "36",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"24-wbb66DKFd7+WRTkCkc1Modo8WQM\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 02 Jun 2026 03:19:29 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"El nombre es obligatorio\"\n}"
+            },
+            {
+              "name": "Error - Nombre muy corto",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"a\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/tags",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["tags"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "54",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"36-njuzEt9RrOCXKIhBd8R2wssZ6a8\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 02 Jun 2026 03:32:23 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"El nombre debe tener al menos 2 caracteres\"\n}"
+            },
+            {
+              "name": "Error - Tag duplicado",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"vacaciones\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/tags",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["tags"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "30",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1e-A6Gjw56IZvLRZhVFia35iy6kLGY\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 02 Jun 2026 03:33:21 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"El tag ya existe\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Obtener Tags",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/tags",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["tags"]
+            }
+          },
+          "response": [
+            {
+              "name": "Éxito - Tags listado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/tags",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["tags"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "79",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4f-crnvjGKMq2MoOt/wuv+0ftx09+s\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 02 Jun 2026 20:15:36 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n    {\n        \"id\": 1,\n        \"name\": \"vacaciones\"\n    },\n    {\n        \"id\": 2,\n        \"name\": \"música\"\n    },\n    {\n        \"id\": 3,\n        \"name\": \"cine\"\n    }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Obtener Tag",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/tags/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["tags", ":id"],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "1",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Éxito - Tag encontrado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/tags/1",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["tags", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "106",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"6a-yLNi6o3PhFZjp7UUVaRFOlNnYpU\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 02 Jun 2026 03:44:50 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1,\n    \"name\": \"vacaciones\",\n    \"createdAt\": \"2026-06-02T03:13:46.150Z\",\n    \"updatedAt\": \"2026-06-02T03:13:46.150Z\"\n}"
+            },
+            {
+              "name": "Error - Tag no encontrado",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/tags/99",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["tags", "99"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "31",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1f-uHEDHUfVPQpMM18UETqMXg1qpkk\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 02 Jun 2026 03:49:27 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Tag no encontrado\"\n}"
+            },
+            {
+              "name": "Error - ID inválido",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/tags/hola",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["tags", "hola"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "46",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"2e-jxf+U2VnrLAD5DZNsnlVyCeDBvM\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 02 Jun 2026 03:52:01 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"El id del tag debe ser numérico\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Actualizar Tag",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"cine\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/tags/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["tags", ":id"],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "1",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Éxito - Tag actualizado",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"cine\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/tags/1",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["tags", "1"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "100",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"64-l1JMb1vaEKzCusAr6pb6hhY3VPg\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 02 Jun 2026 03:58:56 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"id\": 1,\n    \"name\": \"cine\",\n    \"createdAt\": \"2026-06-02T03:13:46.150Z\",\n    \"updatedAt\": \"2026-06-02T03:58:56.069Z\"\n}"
+            },
+            {
+              "name": "Error - Tag no encontrado",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"deportes\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/tags/99",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["tags", "99"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "31",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1f-uHEDHUfVPQpMM18UETqMXg1qpkk\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 02 Jun 2026 04:02:58 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Tag no encontrado\"\n}"
+            },
+            {
+              "name": "Error - Nombre muy corto",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"a\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/tags/1",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["tags", "1"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "54",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"36-njuzEt9RrOCXKIhBd8R2wssZ6a8\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 02 Jun 2026 04:04:57 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"error\": \"El nombre debe tener al menos 2 caracteres\"\n}"
+            },
+            {
+              "name": "Error - Tag duplicado",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n    \"name\": \"música\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/tags/1",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["tags", "1"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "30",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1e-A6Gjw56IZvLRZhVFia35iy6kLGY\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 02 Jun 2026 04:08:04 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"El tag ya existe\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Eliminar Tag",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/tags/:id",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["tags", ":id"],
+              "variable": [
+                {
+                  "id": 0,
+                  "key": "id",
+                  "value": "1",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Éxito - Tag eliminado",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/tags/3",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["tags", "3"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "41",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"29-a5LxDOXDzWjWTSvF7QqhrSJRr7I\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 02 Jun 2026 04:13:02 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Tag eliminado correctamente\"\n}"
+            },
+            {
+              "name": "Error - Tag no encontrado",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/tags/3",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["tags", "3"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "31",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1f-uHEDHUfVPQpMM18UETqMXg1qpkk\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 02 Jun 2026 04:15:52 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Tag no encontrado\"\n}"
+            },
+            {
+              "name": "Error - ID inválido",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/tags/hola",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "3000",
+                  "path": ["tags", "hola"]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "JSON",
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8",
+                  "type": "text"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "46",
+                  "type": "text"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"2e-jxf+U2VnrLAD5DZNsnlVyCeDBvM\"",
+                  "type": "text"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 02 Jun 2026 04:18:43 GMT",
+                  "type": "text"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive",
+                  "type": "text"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5",
+                  "type": "text"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"El id del tag debe ser numérico\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
